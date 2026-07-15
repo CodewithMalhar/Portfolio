@@ -1,9 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
-import { testimonials } from "@/data";
+import { achievements } from "@/data";
 import { cn } from "@/lib/utils";
 
 export const InfiniteMovingCards = ({
@@ -13,7 +12,7 @@ export const InfiniteMovingCards = ({
   pauseOnHover = true,
   className,
 }: {
-  items: typeof testimonials;
+  items: typeof achievements;
   direction?: "left" | "right";
   speed?: "fast" | "normal" | "slow";
   pauseOnHover?: boolean;
@@ -108,13 +107,9 @@ export const InfiniteMovingCards = ({
               </span>
 
               <div className="relative z-20 mt-6 flex flex-row items-center">
-                <div className="me-3">
-                  <Image
-                    height={50}
-                    width={50}
-                    src="/profile.svg"
-                    alt="profile"
-                  />
+                {/* Initials avatar replaces profile image */}
+                <div className="me-3 flex h-[50px] w-[50px] flex-shrink-0 items-center justify-center rounded-full border border-purple bg-[#10132e] text-xs font-bold text-purple">
+                  {item.initials}
                 </div>
 
                 <div className="flex flex-col gap-1">

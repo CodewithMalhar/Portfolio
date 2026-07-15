@@ -15,9 +15,9 @@ export const Approach = () => {
 
       <div className="my-20 flex flex-col items-center justify-center gap-4 lg:flex-row">
         <Card
-          title="Planning & Strategy"
+          title="Requirements & Architecture"
           icon={<MagicButton title="Phase 1" asChild />}
-          description="We'll collaborate to map out your website's goals, target audience, and key functionalities. We'll discuss things like site structure, navigation, and content requirements."
+          description="We start by mapping out system requirements, defining the domain model, and designing clean database schemas. I focus on scalable architecture from day one — modular, testable, and maintainable."
         >
           <CanvasRevealEffect
             animationSpeed={5.1}
@@ -26,9 +26,9 @@ export const Approach = () => {
         </Card>
 
         <Card
-          title="Deployment & Progress Update"
+          title="Backend Development & Integration"
           icon={<MagicButton title="Phase 2" asChild />}
-          description="Once we agree on the plan, I cue my lofi playlist and dive into coding. From initial sketches to polished code, I keep you updated every step of the way."
+          description="I build robust REST APIs with Spring Boot, implement business logic using OOP principles, connect everything to SQL databases via JDBC, and validate thoroughly with Postman — keeping you updated every step."
         >
           <CanvasRevealEffect
             animationSpeed={3}
@@ -42,9 +42,9 @@ export const Approach = () => {
         </Card>
 
         <Card
-          title="Development & Launch"
+          title="Testing, Optimization & Launch"
           icon={<MagicButton title="Phase 3" asChild />}
-          description="This is where the magic happens! Based on the approved design, I'll translate everything into functional code, building your website from the ground up."
+          description="After development, I optimize queries for performance, write unit tests, handle edge cases, and deploy. I ensure code is clean, well-documented, and production-ready — built to last."
         >
           <CanvasRevealEffect
             animationSpeed={3}

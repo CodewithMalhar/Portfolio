@@ -9,11 +9,11 @@
     "lint": "eslint ."
   },
   "author": {
-    "name": "Sanidhya Kumar Verma",
-    "email": "sanidhya.verma12345@gmail.com",
-    "url": "https://github.com/sanidhyy"
+    "name": "Malhar Kulkarni",
+    "email": "jaimalhar9890@gmail.com",
+    "url": "https://github.com/malhar9890"
   },
-  "description": "Modern & Minimalist Next.js Portfolio.",
+  "description": "Modern & Minimalist Next.js Portfolio — Malhar Kulkarni, Java Full Stack Developer.",
   "keywords": [
     "reactjs",
     "nextjs",
@@ -57,12 +57,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/sanidhyy/next-portfolio.git"
+    "url": "https://github.com/malhar9890/next-portfolio.git"
   },
-  "homepage": "https://github.com/sanidhyy/next-portfolio#readme",
+  "homepage": "https://github.com/malhar9890/next-portfolio#readme",
   "bugs": {
-    "url": "https://github.com/sanidhyy/next-portfolio/issues",
-    "email": "sanidhya.verma12345@gmail.com"
+    "url": "https://github.com/malhar9890/next-portfolio/issues",
+    "email": "jaimalhar9890@gmail.com"
   },
   "funding": [
     {
@@ -93,7 +93,7 @@
   },
   "devDependencies": {
     "@types/node": "^26",
-    "@types/react": "19.2.17",
+    "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
     "@types/react-lottie": "^1.2.10",
     "eslint": "^10.0.0",

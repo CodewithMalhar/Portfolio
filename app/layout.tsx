@@ -15,11 +15,22 @@ export const viewport: Viewport = {
   colorScheme: "dark",
 };
 
-export const metadata: Metadata = siteConfig;
+export const metadata: Metadata = {
+  ...siteConfig,
+  icons: {
+    icon: [
+      { url: "/mk-favicon.png", type: "image/png" },
+    ],
+    apple: [
+      { url: "/mk-favicon.png", type: "image/png" },
+    ],
+    shortcut: "/mk-favicon.png",
+  },
+};
 
 const RootLayout = ({ children }: Readonly<PropsWithChildren>) => {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className={inter.className}>
         <ThemeProvider attribute="class" defaultTheme="dark" forcedTheme="dark">
           {children}

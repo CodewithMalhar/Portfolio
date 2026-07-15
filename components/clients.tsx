@@ -1,19 +1,25 @@
 import Image from "next/image";
 
 import { InfiniteMovingCards } from "@/components/ui/infinite-moving-cards";
-import { companies, testimonials } from "@/data";
+import { achievements, companies } from "@/data";
 
 export const Clients = () => {
   return (
     <section id="testimonials" className="py-20">
       <h1 className="heading">
-        Kind words from <span className="text-purple">satisfied clients</span>
+        Achievements &{" "}
+        <span className="text-purple">Hackathons</span>
       </h1>
+
+      <p className="mt-4 text-center text-sm text-white-200 md:text-base">
+        Milestones that reflect my learning journey and competitive programming
+        experience.
+      </p>
 
       <div className="flex flex-col items-center max-lg:mt-10">
         <div className="relative flex h-[50vh] flex-col items-center justify-center  overflow-hidden rounded-md antialiased md:h-[30rem]">
           <InfiniteMovingCards
-            items={testimonials}
+            items={achievements}
             direction="right"
             speed="slow"
           />

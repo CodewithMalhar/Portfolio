@@ -1,7 +1,7 @@
 "use client";
 import { useThree, Canvas, extend, type ThreeElement } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useMemo, useCallback } from "react";
 import { Color, Scene, Fog, PerspectiveCamera, Vector3 } from "three";
 import ThreeGlobe from "three-globe";
 
@@ -74,7 +74,13 @@ export const Globe = ({ globeConfig, data }: WorldProps) => {
     | null
   >(null);
 
-  const globeRef = useRef<ThreeGlobe | null>(null);
+  // Use state-based ref so we get a re-render when the globe mounts
+  const [globeEl, setGlobeEl] = useState<ThreeGlobe | null>(null);
+  const globeRef = useCallback((node: ThreeGlobe | null) => {
+    if (node !== null) {
+      setGlobeEl(node);
+    }
+  }, []);
 
   const defaultProps = {
     pointSize: 1,
@@ -93,18 +99,18 @@ export const Globe = ({ globeConfig, data }: WorldProps) => {
     ...globeConfig,
   };
 
+  // Build material & data once the globe element is available
   useEffect(() => {
-    if (globeRef.current) {
-      _buildData();
-      _buildMaterial();
-    }
+    if (!globeEl) return;
+    _buildMaterial();
+    _buildData();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [globeRef.current]);
+  }, [globeEl]);
 
   const _buildMaterial = () => {
-    if (!globeRef.current) return;
+    if (!globeEl) return;
 
-    const globeMaterial = globeRef.current.globeMaterial() as unknown as {
+    const globeMaterial = globeEl.globeMaterial() as unknown as {
       color: Color;
       emissive: Color;
       emissiveIntensity: number;
@@ -152,15 +158,15 @@ export const Globe = ({ globeConfig, data }: WorldProps) => {
   };
 
   useEffect(() => {
-    if (globeRef.current && globeData) {
-      globeRef.current
+    if (globeEl && globeData) {
+      globeEl
         .hexPolygonsData(countries.features)
         .hexPolygonResolution(3)
         .hexPolygonMargin(0.7)
         .showAtmosphere(defaultProps.showAtmosphere)
         .atmosphereColor(defaultProps.atmosphereColor)
         .atmosphereAltitude(defaultProps.atmosphereAltitude)
-        .hexPolygonColor((e) => {
+        .hexPolygonColor((_e) => {
           return defaultProps.polygonColor;
         });
       startAnimation();
@@ -169,9 +175,9 @@ export const Globe = ({ globeConfig, data }: WorldProps) => {
   }, [globeData]);
 
   const startAnimation = () => {
-    if (!globeRef.current || !globeData) return;
+    if (!globeEl || !globeData) return;
 
-    globeRef.current
+    globeEl
       .arcsData(data)
       .arcStartLat((d) => (d as { startLat: number }).startLat * 1)
       .arcStartLng((d) => (d as { startLng: number }).startLng * 1)
@@ -181,22 +187,22 @@ export const Globe = ({ globeConfig, data }: WorldProps) => {
       .arcAltitude((e) => {
         return (e as { arcAlt: number }).arcAlt * 1;
       })
-      .arcStroke((e) => {
+      .arcStroke((_e) => {
         return [0.32, 0.28, 0.3][Math.round(Math.random() * 2)];
       })
       .arcDashLength(defaultProps.arcLength)
       .arcDashInitialGap((e) => (e as { order: number }).order * 1)
       .arcDashGap(15)
-      .arcDashAnimateTime((e) => defaultProps.arcTime);
+      .arcDashAnimateTime((_e) => defaultProps.arcTime);
 
-    globeRef.current
-      .pointsData(data)
-      .pointColor((e) => (e as { color: string }).color)
+    globeEl
+      .pointsData(globeData)
+      .pointColor((e: any) => e.color(0))
       .pointsMerge(true)
       .pointAltitude(0.0)
       .pointRadius(2);
 
-    globeRef.current
+    globeEl
       .ringsData([])
       .ringColor((e: any) => (t: any) => e.color(t))
       .ringMaxRadius(defaultProps.maxRings)
@@ -207,18 +213,18 @@ export const Globe = ({ globeConfig, data }: WorldProps) => {
   };
 
   useEffect(() => {
-    if (!globeRef.current || !globeData) return;
+    if (!globeEl || !globeData) return;
 
     const interval = setInterval(() => {
-      if (!globeRef.current || !globeData) return;
+      if (!globeEl || !globeData) return;
       numbersOfRings = genRandomNumbers(
         0,
         data.length,
         Math.floor((data.length * 4) / 5)
       );
 
-      globeRef.current.ringsData(
-        globeData.filter((d, i) => numbersOfRings.includes(i))
+      globeEl.ringsData(
+        globeData.filter((_d, i) => numbersOfRings.includes(i))
       );
     }, 2000);
 
@@ -248,10 +254,22 @@ export const WebGLRendererConfig = () => {
 
 export const World = (props: WorldProps) => {
   const { globeConfig } = props;
-  const scene = new Scene();
-  scene.fog = new Fog(0xffffff, 400, 2000);
+
+  // Memoize scene and camera — creating these in render body causes Three.js
+  // to lose internal state on every re-render, producing NaN bounding spheres.
+  const scene = useMemo(() => {
+    const s = new Scene();
+    s.fog = new Fog(0xffffff, 400, 2000);
+    return s;
+  }, []);
+
+  const camera = useMemo(
+    () => new PerspectiveCamera(50, aspect, 180, 1800),
+    []
+  );
+
   return (
-    <Canvas scene={scene} camera={new PerspectiveCamera(50, aspect, 180, 1800)}>
+    <Canvas scene={scene} camera={camera}>
       <WebGLRendererConfig />
       <ambientLight color={globeConfig.ambientLight} intensity={0.6} />
       <directionalLight

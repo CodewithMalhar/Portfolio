@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { FaLocationArrow } from "react-icons/fa6";
 
@@ -28,26 +29,50 @@ export const Hero = () => {
       <div className="relative z-10 my-20 flex justify-center">
         <div className="flex max-w-[89vw] flex-col items-center justify-center md:max-w-2xl lg:max-w-[60vw]">
           <h2 className="max-w-80 text-center text-xs uppercase tracking-widest text-blue-100">
-            Dynamic Web Magic with Next.js
+            {links.ownerRole} | Spring Boot | SQL | REST APIs
           </h2>
 
           <TextGenerateEffect
             className="text-center text-[40px] md:text-5xl lg:text-6xl"
-            words="Transforming Concepts into Seamless User Experiences"
+            words="Building Scalable Java Applications with Clean Architecture & Modern Technologies"
           />
 
           <p className="mb-4 text-center text-sm md:text-lg md:tracking-wider lg:text-2xl">
-            Hi, I&apos;m {links.ownerName}, a Next.js developer based in India.
+            Konnichiwa <span className="inline-block animate-wave origin-bottom-right">👋</span>, I&apos;m {links.ownerName} — a 22 y/o Java Developer turning ideas into products, one commit at a time.
           </p>
 
-          <Link href="#about" className="md:mt-10">
-            <MagicButton
-              title="Show my work"
-              icon={<FaLocationArrow />}
-              position="right"
-              asChild
-            />
-          </Link>
+          <div className="flex flex-col items-center justify-center gap-4 sm:flex-row md:mt-10">
+            <Link href="#about">
+              <MagicButton
+                title="Show my work"
+                icon={<FaLocationArrow />}
+                position="right"
+                asChild
+              />
+            </Link>
+
+            <a
+              href="/Malhar_Kulkarni_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              download="Malhar_Kulkarni_Resume.pdf"
+            >
+              <MagicButton
+                title="Resume"
+                icon={
+                  <Image
+                    src="/resume-icon.png"
+                    alt="Resume Icon"
+                    width={20}
+                    height={20}
+                    className="invert"
+                  />
+                }
+                position="left"
+                asChild
+              />
+            </a>
+          </div>
         </div>
       </div>
     </div>
